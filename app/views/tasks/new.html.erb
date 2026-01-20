@@ -1,0 +1,45 @@
+<%= link_to "← Back", @task_list, style: "display: inline-block; margin-bottom: 20px;" %>
+
+<div class="card">
+  <h2>Add New Task</h2>
+
+  <%= form_with(model: [@task_list, @task], local: true) do |form| %>
+    <% if @task.errors.any? %>
+      <div id="error_explanation">
+        <h2><%= pluralize(@task.errors.count, "error") %> prohibited this task from being saved:</h2>
+        <ul>
+          <% @task.errors.full_messages.each do |message| %>
+            <li><%= message %></li>
+          <% end %>
+        </ul>
+      </div>
+    <% end %>
+
+    <div class="form-group">
+      <%= form.label :title %>
+      <%= form.text_field :title, placeholder: "What needs to be done?" %>
+    </div>
+
+    <div class="form-group">
+      <%= form.label :description %>
+      <%= form.text_area :description, placeholder: "Add details (optional)" %>
+    </div>
+
+    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px;">
+      <div class="form-group">
+        <%= form.label :priority %>
+        <%= form.select :priority, priority_options, {} %>
+      </div>
+
+      <div class="form-group">
+        <%= form.label :due_date %>
+        <%= form.date_field :due_date %>
+      </div>
+    </div>
+
+    <div class="form-actions">
+      <%= form.submit "Create Task", class: "btn btn-primary" %>
+      <%= link_to "Cancel", @task_list, class: "btn btn-secondary" %>
+    </div>
+  <% end %>
+</div>
