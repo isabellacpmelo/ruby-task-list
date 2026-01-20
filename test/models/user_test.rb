@@ -12,8 +12,8 @@ class UserTest < ActiveSupport::TestCase
   end
 
   test "validates uniqueness of email" do
-    User.create!(name: "John", email: "john@example.com")
-    user = User.new(name: "Jane", email: "john@example.com")
+    existing_user = users(:one)
+    user = User.new(name: "Another User", email: existing_user.email)
     assert_not user.valid?
   end
 end
