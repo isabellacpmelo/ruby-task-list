@@ -2,38 +2,38 @@ module TasksHelper
   def priority_name(priority)
     case priority
     when 0
-      'low'
+      "low"
     when 1
-      'medium'
+      "medium"
     when 2
-      'high'
+      "high"
     else
-      'medium'
+      "medium"
     end
   end
 
   def priority_label(priority)
     case priority
     when 0
-      'Low Priority'
+      "Low Priority"
     when 1
-      'Medium Priority'
+      "Medium Priority"
     when 2
-      'High Priority'
+      "High Priority"
     else
-      'Medium Priority'
+      "Medium Priority"
     end
   end
 
   def priority_options
     [
-      ['Low Priority', 0],
-      ['Medium Priority', 1],
-      ['High Priority', 2]
+      [ "Low Priority", 0 ],
+      [ "Medium Priority", 1 ],
+      [ "High Priority", 2 ]
     ]
   end
 
   def checked_attribute(completed)
-    completed ? 'checked' : ''
+    completed ? "checked" : ""
   end
 end
