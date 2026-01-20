@@ -15,7 +15,7 @@ class Task < ApplicationRecord
   scope :high_priority, -> { where(priority: PRIORITIES[:high]) }
   scope :medium_priority, -> { where(priority: PRIORITIES[:medium]) }
   scope :low_priority, -> { where(priority: PRIORITIES[:low]) }
-  scope :overdue, -> { pending.where('due_date < ?', Date.current) }
+  scope :overdue, -> { pending.where("due_date < ?", Date.current) }
   scope :due_today, -> { where(due_date: Date.current) }
   scope :due_this_week, -> { where(due_date: Date.current..Date.current.end_of_week) }
   scope :ordered, -> { order(:position) }
