@@ -29,9 +29,5 @@ class RefactorToUserAndTaskStructure < ActiveRecord::Migration[8.1]
     add_index :tasks, :completed
     add_index :tasks, :due_date
     add_index :tasks, :priority
-
-    # 6. Update foreign key constraints
-    remove_foreign_key :tasks, :lists if foreign_key_exists?(:tasks, :lists)
-    add_foreign_key :tasks, :task_lists
   end
 end

@@ -49,5 +49,4 @@ ActiveRecord::Schema[8.1].define(version: 2026_01_20_190000) do
 
   add_foreign_key "task_lists", "users"
   add_foreign_key "tasks", "task_lists"
-  add_foreign_key "tasks", "task_lists"
 end
