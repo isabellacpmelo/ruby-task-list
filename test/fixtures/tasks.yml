@@ -1,0 +1,15 @@
+# Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
+
+one:
+  title: Buy milk
+  description: Whole milk, 1 liter
+  completed: false
+  priority: 0
+  task_list: one
+
+two:
+  title: Buy bread
+  description: French bread
+  completed: false
+  priority: 1
+  task_list: two

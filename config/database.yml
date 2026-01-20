@@ -1,0 +1,23 @@
+default: &default
+  adapter: postgresql
+  encoding: unicode
+  # No Windows usando Docker, o host é localhost
+  host: localhost
+  username: postgres
+  password: password
+  port: 5432
+  pool: <%= ENV.fetch("RAILS_MAX_THREADS") { 5 } %>
+
+development:
+  <<: *default
+  database: ruby_task_list_development
+
+test:
+  <<: *default
+  database: ruby_task_list_test
+
+production:
+  <<: *default
+  database: ruby_task_list_production
+  username: ruby_task_list
+  password: <%= ENV["RUBY_TASK_LIST_DATABASE_PASSWORD"] %>

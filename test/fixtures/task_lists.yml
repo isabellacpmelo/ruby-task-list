@@ -1,0 +1,11 @@
+# Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
+
+one:
+  title: Shopping List
+  description: Grocery shopping
+  user: one
+
+two:
+  title: Work Tasks
+  description: Work tasks for the week
+  user: two
