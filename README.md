@@ -9,22 +9,22 @@ A modern task management application built with Ruby on Rails 8.1.2 and PostgreS
 
 ---
 
-## ✨ Features
+## Features
 
-### 🔐 Simplified Authentication
+### Simplified Authentication
 
 - Passwordless login (name + email)
 - Automatic account creation for new users
 - Persistent session with logout
 
-### 📋 List Management
+### List Management
 
 - Create multiple task lists
 - Edit title and description
 - Delete lists (with confirmation)
 - Expandable accordion interface
 
-### ✅ Task Management
+### Task Management
 
 - Add tasks to any list
 - Mark as completed (instant checkbox)
@@ -32,19 +32,19 @@ A modern task management application built with Ruby on Rails 8.1.2 and PostgreS
 - Due date with overdue highlighting
 - Edit and delete tasks
 
-### 📊 Progress Tracking
+### Progress Tracking
 
 - Task counter per list
 - Completion percentage
 - Visual status indicators
 
-### 👤 Admin Panel
+### Admin Panel
 
 - View all users
 - Statistics per user (lists and tasks)
 - Restricted access to admin user
 
-### 🎨 Modern Interface
+### Modern Interface
 
 - Dark carbon theme
 - Responsive design
@@ -53,7 +53,7 @@ A modern task management application built with Ruby on Rails 8.1.2 and PostgreS
 
 ---
 
-## 🚀 Quick Start
+## Quick Start
 
 ### Requirements
 
@@ -113,7 +113,7 @@ A modern task management application built with Ruby on Rails 8.1.2 and PostgreS
 
 ---
 
-## 🗄️ Database Structure
+## Database Structure
 
 ### Relationships
 
@@ -163,7 +163,7 @@ User (1) ──────── (N) TaskList (1) ──────── (N) 
 
 ---
 
-## 🏗️ Architecture
+## Architecture
 
 ### Directory Structure
 
@@ -220,7 +220,7 @@ app/
 
 ---
 
-## 🔐 Authentication System
+## Authentication System
 
 ### Login Flow
 
@@ -236,7 +236,7 @@ The user with name **"isamelo"** has access to the admin panel at `/admin/users`
 
 ---
 
-## 🎨 Interface
+## Interface
 
 ### Dark Carbon Theme
 
@@ -256,7 +256,7 @@ The user with name **"isamelo"** has access to the admin panel at `/admin/users`
 
 ---
 
-## 🧪 Testing
+## Testing
 
 ```bash
 # Run all tests
@@ -277,7 +277,7 @@ rails db:migrate:status
 
 ---
 
-## 🚀 Deployment (Railway)
+## Deployment (Railway)
 
 ### Environment Variables
 
@@ -299,7 +299,7 @@ Configure in Railway:
 
 ---
 
-## 📁 Useful Commands
+## Useful Commands
 
 ### Database
 
