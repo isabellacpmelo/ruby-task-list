@@ -42,11 +42,24 @@ docker-compose up -d
    rails db:seed
    ```
 
-5. **Start the development server**
+5. **Build Tailwind CSS**
+
+   ```bash
+   rails tailwindcss:build
+   ```
+
+6. **Start the development server**
+
    ```bash
    rails server
    # Server runs on http://localhost:3000
    ```
+
+   > **Tailwind CSS Watch - To keep styles updated during development, run in a separate terminal:**
+   >
+   > ```bash
+   > rails tailwindcss:watch
+   > ```
 
 ---
 
