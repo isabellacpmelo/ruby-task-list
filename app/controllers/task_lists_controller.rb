@@ -1,10 +1,9 @@
 class TaskListsController < ApplicationController
   before_action :set_task_list, only: %i[ show edit update destroy ]
-  before_action :set_user
 
   # GET /task_lists or /task_lists.json
   def index
-    @task_lists = @user.task_lists.includes(:tasks)
+    @task_lists = current_user.task_lists.includes(:tasks)
   end
 
   # GET /task_lists/1 or /task_lists/1.json
@@ -13,7 +12,7 @@ class TaskListsController < ApplicationController
 
   # GET /task_lists/new
   def new
-    @task_list = @user.task_lists.build
+    @task_list = current_user.task_lists.build
   end
 
   # GET /task_lists/1/edit
@@ -22,7 +21,7 @@ class TaskListsController < ApplicationController
 
   # POST /task_lists or /task_lists.json
   def create
-    @task_list = @user.task_lists.build(task_list_params)
+    @task_list = current_user.task_lists.build(task_list_params)
 
     respond_to do |format|
       if @task_list.save
@@ -59,12 +58,8 @@ class TaskListsController < ApplicationController
   end
 
   private
-    def set_user
-      @user = User.first || User.create!(name: "Default User", email: "user@example.com")
-    end
-
     def set_task_list
-      @task_list = TaskList.find(params.expect(:id))
+      @task_list = current_user.task_lists.find(params.expect(:id))
     end
 
     def task_list_params

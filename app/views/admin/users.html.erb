@@ -1,0 +1,79 @@
+<%= link_to "← Voltar", task_lists_path, style: "display: inline-block; margin-bottom: 20px;" %>
+
+<div class="card">
+  <div class="card-header" style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+    <h2>👥 Gerenciamento de Usuários</h2>
+    <span class="badge" style="background-color: #667eea; color: white; padding: 8px 16px; border-radius: 20px;">
+      <%= @users.count %> usuário(s)
+    </span>
+  </div>
+
+  <% if @users.any? %>
+    <table class="users-table">
+      <thead>
+        <tr>
+          <th>Nome</th>
+          <th>Email</th>
+          <th>Listas</th>
+          <th>Tarefas</th>
+          <th>Criado em</th>
+        </tr>
+      </thead>
+      <tbody>
+        <% @users.each do |user| %>
+          <tr>
+            <td>
+              <strong><%= user.name %></strong>
+              <% if user.name.downcase == "isamelo" %>
+                <span class="admin-badge">Admin</span>
+              <% end %>
+            </td>
+            <td><%= user.email %></td>
+            <td><%= user.task_lists.count %></td>
+            <td><%= user.tasks.count %></td>
+            <td><%= user.created_at.strftime("%d/%m/%Y %H:%M") %></td>
+          </tr>
+        <% end %>
+      </tbody>
+    </table>
+  <% else %>
+    <p style="text-align: center; color: #666; padding: 40px;">
+      Nenhum usuário cadastrado.
+    </p>
+  <% end %>
+</div>
+
+<style>
+  .users-table {
+    width: 100%;
+    border-collapse: collapse;
+  }
+
+  .users-table th,
+  .users-table td {
+    padding: 12px 15px;
+    text-align: left;
+    border-bottom: 1px solid #eee;
+  }
+
+  .users-table th {
+    background-color: #f8f9fa;
+    font-weight: 600;
+    color: #333;
+  }
+
+  .users-table tr:hover {
+    background-color: #f8f9fa;
+  }
+
+  .admin-badge {
+    display: inline-block;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    font-size: 10px;
+    padding: 2px 8px;
+    border-radius: 10px;
+    margin-left: 8px;
+    vertical-align: middle;
+  }
+</style>

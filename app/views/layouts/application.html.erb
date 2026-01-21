@@ -40,9 +40,59 @@
         border-radius: 8px;
       }
 
+      .navbar-content {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+
       .navbar h1 {
         font-size: 24px;
         color: #333;
+      }
+
+      .navbar-user {
+        display: flex;
+        align-items: center;
+        gap: 15px;
+      }
+
+      .user-name {
+        color: #666;
+        font-size: 14px;
+      }
+
+      .btn-admin {
+        background-color: transparent;
+        color: #667eea;
+        border: 1px solid #667eea;
+        padding: 8px 16px;
+        border-radius: 4px;
+        cursor: pointer;
+        font-size: 13px;
+        text-decoration: none;
+        transition: all 0.3s ease;
+      }
+
+      .btn-admin:hover {
+        background-color: #667eea;
+        color: white;
+      }
+
+      .btn-logout {
+        background-color: transparent;
+        color: #dc3545;
+        border: 1px solid #dc3545;
+        padding: 8px 16px;
+        border-radius: 4px;
+        cursor: pointer;
+        font-size: 13px;
+        transition: all 0.3s ease;
+      }
+
+      .btn-logout:hover {
+        background-color: #dc3545;
+        color: white;
       }
 
       .container {
@@ -419,7 +469,16 @@
 
   <body>
     <div class="navbar">
-      <h1>Lista de Tarefas</h1>
+      <div class="navbar-content">
+        <h1>💥Ruby Gerenciador de Tarefas</h1>
+        <div class="navbar-user">
+          <span class="user-name">Olá, <%= current_user.name %></span>
+          <% if current_user.name.downcase == "isamelo" %>
+            <%= link_to "⚙️ Gerenciar", admin_users_path, class: "btn btn-admin" %>
+          <% end %>
+          <%= button_to "Sair", logout_path, method: :delete, class: "btn btn-logout" %>
+        </div>
+      </div>
     </div>
 
     <div class="container">
