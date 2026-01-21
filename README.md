@@ -1,16 +1,75 @@
-# Ruby Task List Application
+# Ruby Task List
 
-A modern task management application built with Ruby on Rails 8.1.2 and PostgreSQL. Features multi-user support, task organization into lists, priority levels, and completion tracking.
+A modern task management application built with Ruby on Rails 8.1.2 and PostgreSQL. Features a dark carbon theme interface in Portuguese, multi-user support, list organization, priority levels, and completion tracking.
+
+<div align="center">
+<a href="https://ruby-task-list.up.railway.app/"><img height="355em" alt="The internet monitor" src="https://i.imgur.com/wskv5Ns.gif" /></a>
+</br>
+<a href="https://ruby-task-list.up.railway.app/">Clique aqui para acessar o site</a>
+
+</br>
+</br>
+</div>
+
+![Ruby](https://img.shields.io/badge/Ruby-3.4.0+-CC342D?logo=ruby&logoColor=white)
+![Rails](https://img.shields.io/badge/Rails-8.1.2-CC0000?logo=rubyonrails&logoColor=white)
+![PostgreSQL](https://img.shields.io/badge/PostgreSQL-15+-4169E1?logo=postgresql&logoColor=white)
+![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-4.1-06B6D4?logo=tailwindcss&logoColor=white)
+
+---
+
+## Features
+
+### Simplified Authentication
+
+- Passwordless login (name + email)
+- Automatic account creation for new users
+- Persistent session with logout
+
+### List Management
+
+- Create multiple task lists
+- Edit title and description
+- Delete lists (with confirmation)
+- Expandable accordion interface
+
+### Task Management
+
+- Add tasks to any list
+- Mark as completed (instant checkbox)
+- 3 priority levels (Low, Medium, High)
+- Due date with overdue highlighting
+- Edit and delete tasks
+
+### Progress Tracking
+
+- Task counter per list
+- Completion percentage
+- Visual status indicators
+
+### Admin Panel
+
+- View all users
+- Statistics per user (lists and tasks)
+- Restricted access to admin user
+
+### Modern Interface
+
+- Dark carbon theme
+- Responsive design
+- Bootstrap Icons
+- Tailwind CSS styling
+
+---
 
 ## Quick Start
 
-### System Requirements
+### Requirements
 
 - **Ruby**: 3.4.0+
 - **Rails**: 8.1.2
-- **PostgreSQL**: 15 or higher
-- **Node.js**: Latest LTS version
-- **Docker & Docker Compose** (optional, for containerized setup)
+- **PostgreSQL**: 15+
+- **Docker** (optional, for database)
 
 ### Installation
 
@@ -27,14 +86,13 @@ A modern task management application built with Ruby on Rails 8.1.2 and PostgreS
    bundle install
    ```
 
-3. **Setup Start database using Docker**
+3. **Start the database with Docker**
 
-```bash
-# Build and start containers
-docker-compose up -d
-```
+   ```bash
+   docker-compose up -d
+   ```
 
-4. **Setup database**
+4. **Setup the database**
 
    ```bash
    rails db:create
@@ -48,36 +106,30 @@ docker-compose up -d
    rails tailwindcss:build
    ```
 
-6. **Start the development server**
+6. **Start the server**
 
    ```bash
    rails server
-   # Server runs on http://localhost:3000
    ```
 
-   > **Tailwind CSS Watch - To keep styles updated during development, run in a separate terminal:**
-   >
-   > ```bash
-   > rails tailwindcss:watch
-   > ```
+   Access: http://localhost:3000
+
+7. **For development with CSS auto-reload**
+
+   ```bash
+   rails tailwindcss:watch
+   ```
 
 ---
 
-## Database Schema
+## Database Structure
 
-### Models & Relationships
+### Relationships
 
 ```
-User
-├── has_many :task_lists
-└── has_many :tasks (through task_lists)
-
-TaskList
-├── belongs_to :user
-└── has_many :tasks (dependent: :destroy)
-
-Task
-└── belongs_to :task_list
+User (1) ──────── (N) TaskList (1) ──────── (N) Task
+     has_many           belongs_to        belongs_to
+                        has_many
 ```
 
 ### Tables
@@ -112,7 +164,7 @@ Task
 | title        | string   | NOT NULL                             |
 | description  | text     |                                      |
 | completed    | boolean  | DEFAULT: false                       |
-| priority     | integer  | DEFAULT: 1 (0=low, 1=medium, 2=high) |
+| priority     | integer  | DEFAULT: 0 (0=low, 1=medium, 2=high) |
 | due_date     | date     |                                      |
 | position     | integer  | DEFAULT: 0                           |
 | created_at   | datetime |                                      |
@@ -120,359 +172,216 @@ Task
 
 ---
 
-## Database Operations
-
-### Creating the Database
-
-```bash
-rails db:create
-```
-
-### Running Migrations
-
-```bash
-# Run all pending migrations
-rails db:migrate
-
-# Rollback last migration
-rails db:rollback
-
-# Rollback specific number of migrations
-rails db:rollback STEP=2
-```
-
-### Seeding Sample Data
-
-```bash
-rails db:seed
-```
-
-This creates:
-
-- **2 Users** with sample data
-- **5 TaskLists** distributed across users
-- **20 Tasks** with varied priorities, due dates, and completion states
-
-### Database Schema Info
-
-```bash
-# Display schema
-rails db:schema:dump
-
-# Check current migration status
-rails db:migrate:status
-```
-
----
-
-## Application Architecture
+## Architecture
 
 ### Directory Structure
 
 ```
 app/
 ├── controllers/
-│   ├── application_controller.rb
-│   ├── task_lists_controller.rb      # RESTful CRUD for lists
-│   └── tasks_controller.rb            # Nested RESTful CRUD for tasks
+│   ├── application_controller.rb   # Base authentication
+│   ├── sessions_controller.rb      # Login/Logout
+│   ├── admin_controller.rb         # Admin panel
+│   ├── task_lists_controller.rb    # Lists CRUD
+│   └── tasks_controller.rb         # Tasks CRUD
 ├── models/
-│   ├── user.rb                        # User model with validations & relationships
-│   ├── task_list.rb                   # TaskList model with scopes & callbacks
-│   └── task.rb                        # Task model with 10+ scopes & validations
+│   ├── user.rb                     # Validations and relationships
+│   ├── task_list.rb                # Count/progress methods
+│   └── task.rb                     # Scopes and validations
 ├── views/
-│   ├── layouts/application.html.erb   # Master layout with embedded CSS
+│   ├── layouts/
+│   │   ├── application.html.erb    # Main layout (navbar)
+│   │   └── login.html.erb          # Login layout
+│   ├── sessions/
+│   │   └── new.html.erb            # Login screen
+│   ├── admin/
+│   │   └── users.html.erb          # Users panel
 │   ├── task_lists/
-│   │   ├── index.html.erb             # List all task lists
-│   │   ├── show.html.erb              # Show tasks in a list (with JavaScript toggle)
-│   │   ├── new.html.erb               # Create new list form
-│   │   └── edit.html.erb              # Edit list form
+│   │   ├── index.html.erb          # Dashboard (accordion)
+│   │   ├── new.html.erb            # Create list
+│   │   └── edit.html.erb           # Edit list
 │   └── tasks/
-│       ├── new.html.erb               # Create task form
-│       └── edit.html.erb              # Edit task form
-├── helpers/
-│   ├── task_lists_helper.rb
-│   └── tasks_helper.rb                # Priority display methods
-├── jobs/
-└── mailers/
-
-config/
-├── routes.rb                          # Nested routes configuration
-├── database.yml                       # Database configuration
-├── environments/
-│   ├── development.rb
-│   ├── test.rb
-│   └── production.rb
-└── initializers/
-
-db/
-├── migrate/                           # Migration files
-├── schema.rb                          # Database schema snapshot
-└── seeds.rb                           # Seed data script
+│       ├── new.html.erb            # Create task
+│       └── edit.html.erb           # Edit task
+└── helpers/
+    └── tasks_helper.rb             # Priority helpers
 ```
 
-### Routing Architecture
+### Routes
 
-```ruby
-# Nested resources for tasks within task_lists
-resources :task_lists do
-  resources :tasks
-end
-```
-
-**Routes Generated:**
-| Method | Path | Controller#Action | Purpose |
-|--------|------|-------------------|---------|
-| GET | /task_lists | task_lists#index | List all lists |
-| GET | /task_lists/new | task_lists#new | Form to create list |
-| POST | /task_lists | task_lists#create | Save new list |
-| GET | /task_lists/:id | task_lists#show | Show list with tasks |
-| GET | /task_lists/:id/edit | task_lists#edit | Edit list form |
-| PATCH | /task_lists/:id | task_lists#update | Update list |
-| DELETE | /task_lists/:id | task_lists#destroy | Delete list |
-| GET | /task_lists/:task_list_id/tasks | tasks#index | List tasks (shown in parent) |
-| GET | /task_lists/:task_list_id/tasks/new | tasks#new | Create task form |
-| POST | /task_lists/:task_list_id/tasks | tasks#create | Save new task |
-| GET | /task_lists/:task_list_id/tasks/:id/edit | tasks#edit | Edit task form |
-| PATCH | /task_lists/:task_list_id/tasks/:id | tasks#update | Update task |
-| DELETE | /task_lists/:task_list_id/tasks/:id | tasks#destroy | Delete task |
+| Method | Route                              | Controller#Action  | Description   |
+| ------ | ---------------------------------- | ------------------ | ------------- |
+| GET    | /login                             | sessions#new       | Login screen  |
+| POST   | /login                             | sessions#create    | Process login |
+| DELETE | /logout                            | sessions#destroy   | Logout        |
+| GET    | /admin/users                       | admin#users        | Admin panel   |
+| GET    | /home                              | task_lists#index   | Dashboard     |
+| GET    | /home/new                          | task_lists#new     | New list      |
+| POST   | /home                              | task_lists#create  | Create list   |
+| GET    | /home/:id/edit                     | task_lists#edit    | Edit list     |
+| PATCH  | /home/:id                          | task_lists#update  | Update list   |
+| DELETE | /home/:id                          | task_lists#destroy | Delete list   |
+| GET    | /home/:task_list_id/tasks/new      | tasks#new          | New task      |
+| POST   | /home/:task_list_id/tasks          | tasks#create       | Create task   |
+| GET    | /home/:task_list_id/tasks/:id/edit | tasks#edit         | Edit task     |
+| PATCH  | /home/:task_list_id/tasks/:id      | tasks#update       | Update task   |
+| DELETE | /home/:task_list_id/tasks/:id      | tasks#destroy      | Delete task   |
 
 ---
 
-## Code Flow & Features
+## Authentication System
 
-### User Flow
+### Login Flow
 
-1. **Dashboard** (TaskLists#index)
-   - User sees all their task lists
-   - Stats show completion percentage per list
-   - Can create, edit, or delete lists
+1. User enters **name** and **email**
+2. System searches for user by email:
+   - **User exists**: Validates if name matches
+   - **User doesn't exist**: Automatically creates new account
+3. Session is created and user is redirected to dashboard
 
-2. **List View** (TaskLists#show)
-   - View all tasks in a specific list
-   - See 4 stats: Total tasks, Completed, Pending, Progress %
-   - Tasks display with priority badges and due dates
-   - Toggle task completion with checkbox (instant AJAX)
-   - Add, edit, or delete individual tasks
+### Admin Access
 
-3. **Create/Edit List** (TaskLists#new, #edit)
-   - Form with title, description, and user selector
-   - Form validation and error handling
+The user with name **"isamelo"** has access to the admin panel at `/admin/users`.
 
-4. **Create/Edit Task** (Tasks#new, #edit)
-   - Form with: title, description, priority select, due date picker
-   - Priority options: Low (0), Medium (1), High (2)
-   - Edit form includes completion checkbox
+---
 
-### Key Features
+## Interface
 
-#### Model Validations
+### Dark Carbon Theme
 
-- **User**: Email uniqueness and format
-- **TaskList**: Title required, belongs to user
-- **Task**: Title required, priority inclusion (0-2)
+- **Background**: gray-900 → gray-800 gradient
+- **Cards**: gray-800 with gray-700 borders
+- **Primary text**: white
+- **Secondary text**: gray-400
+- **Accent**: red-500/red-700 (Ruby inspired)
 
-#### Task Scopes (10+)
+### Components
 
-```ruby
-Task.completed          # Tasks marked as done
-Task.pending            # Incomplete tasks
-Task.overdue            # Past due_date
-Task.high_priority      # Priority = 2
-Task.medium_priority    # Priority = 1
-Task.low_priority       # Priority = 0
-Task.by_priority        # Ordered by priority DESC
-Task.by_due_date        # Ordered by due_date ASC
-Task.recent_first       # Ordered by created_at DESC
-Task.with_due_date      # Only tasks with due_date set
-```
-
-#### UI Components
-
-- **Navbar**: Purple gradient background with app title
-- **Cards**: Task lists and individual tasks in card layout
-- **Priority Badges**: Color-coded (Red=High, Orange=Medium, Blue=Low)
-- **Stat Cards**: Summary statistics for each list
-- **Forms**: Clean input styling with focus states
-- **Responsive Design**: Works on desktop and mobile
-
-#### JavaScript Features
-
-- Checkbox toggle for task completion (instant update without page refresh)
-- Form validation feedback
-- Smooth transitions and hover effects
+- **Navbar**: Logo, greeting, admin button (conditional), logout
+- **Accordion**: Expandable lists with task counter
+- **Priority Badges**: Green (low), Yellow (medium), Red (high)
+- **Checkbox**: Mark task as completed instantly
+- **Alerts**: Success (green), Error (red)
 
 ---
 
 ## Testing
 
-### Run All Tests
-
 ```bash
+# Run all tests
 rails test
-# or
-bundle exec rake test
-```
 
-### Test Files Location
+# Model tests
+rails test test/models/
 
-```
-test/
-├── models/
-│   ├── user_test.rb
-│   ├── task_list_test.rb
-│   └── task_test.rb
-├── controllers/
-│   └── task_lists_controller_test.rb
-└── fixtures/
-    ├── users.yml
-    ├── task_lists.yml
-    └── tasks.yml
+# Migration status
+rails db:migrate:status
 ```
 
 ### Test Coverage
 
 - Model validations
 - Relationships
-- Scopes
-- Controller actions
-- Fixture associations
-
-**Current Status**: 8 tests, 8 assertions, all passing.
+- Configured fixtures
 
 ---
 
-## Code Quality & Security
-
-### Linting & Code Standards
-
-```bash
-# RuboCop (style checking)
-bundle exec rubocop
-
-# Bundler Audit (security vulnerabilities)
-bundle exec bundler-audit
-
-# Brakeman (Rails security scanning)
-bundle exec brakeman
-```
-
-### Run All CI Checks Locally
-
-```bash
-./scripts/run-ci-locally.ps1    # Windows PowerShell
-./bin/ci                        # Linux/Mac
-```
-
----
-
-## Styling
-
-### CSS Approach
-
-- **No external frameworks** (no Bootstrap, Tailwind)
-- All styles embedded in `app/views/layouts/application.html.erb`
-- **Color Scheme**:
-  - Primary: Purple gradient (#667eea → #764ba2)
-  - Backgrounds: White cards on gradient background
-  - Text: Dark gray (#333) for primary, light gray (#666) for secondary
-  - Accents: Red (danger), Orange (medium priority), Blue (low priority)
-
-### Key CSS Classes
-
-| Class                                             | Purpose                  |
-| ------------------------------------------------- | ------------------------ |
-| `.navbar`                                         | Top navigation bar       |
-| `.container`                                      | Main content wrapper     |
-| `.card`                                           | Content card with shadow |
-| `.btn`                                            | Button base styles       |
-| `.btn-primary` / `.btn-secondary` / `.btn-danger` | Button variants          |
-| `.task-list-item`                                 | TaskList display item    |
-| `.task-item`                                      | Task display item        |
-| `.priority-badge`                                 | Priority label styling   |
-| `.stat-card`                                      | Statistics display       |
-| `.form-group`                                     | Form input wrapper       |
-| `.alert`                                          | Alert/notice messages    |
-| `.empty-state`                                    | Empty list message       |
-
----
-
-## Deployment
+## Deployment (Railway)
 
 ### Environment Variables
 
-Create `.env` file or set in production environment:
+Configure in Railway:
 
-```env
-RAILS_ENV=production
-DATABASE_URL=postgres://user:password@host:5432/dbname
-RAILS_MASTER_KEY=<master-key-from-credentials.yml.enc>
-```
+- `RAILS_MASTER_KEY` - Master key for credentials
+- `DATABASE_URL` - Automatically configured by Railway
+- `RAILS_ENV=production`
 
-### Production Build
+### Automatic Deployment
 
-```bash
-RAILS_ENV=production rails db:migrate
-RAILS_ENV=production rails db:seed
-RAILS_ENV=production bundle exec rails server
-```
-
-### Docker Production
-
-```bash
-docker-compose -f docker-compose.yml build
-docker-compose up -d
-```
+1. Connect repository to Railway
+2. Nixpacks automatically detects Rails
+3. Build includes:
+   - `bundle install`
+   - `rails tailwindcss:build`
+   - `rails assets:precompile`
+   - `rails db:migrate`
 
 ---
 
-## Helper Methods
+## Useful Commands
 
-### TasksHelper
+### Database
 
-```ruby
-priority_name(priority)        # Returns 'low', 'medium', or 'high'
-priority_label(priority)       # Returns 'Low Priority', 'Medium Priority', or 'High Priority'
-priority_options               # Array for form select: [['Low Priority', 0], ...]
-checked_attribute(completed)   # Returns 'checked' if true, empty string if false
+```bash
+rails db:create          # Create database
+rails db:migrate         # Run migrations
+rails db:seed            # Populate with sample data
+rails db:reset           # Drop + Create + Migrate + Seed
 ```
 
-### TaskListsHelper
+### Tailwind CSS
 
-Available for task list specific helpers (extensible)
+```bash
+rails tailwindcss:build  # Compile CSS
+rails tailwindcss:watch  # Watch mode
+```
+
+### Server
+
+```bash
+rails server             # Start server
+rails server -p 3001     # Alternative port
+```
+
+### Quality
+
+```bash
+bundle exec rubocop      # Linting
+bundle exec brakeman     # Security scan
+```
+
+## Screenshots
+
+### Login Page
+
+#### Desktop
+
+<div align="center">
+<img height="300em" alt="Login Page Print Screen - Desktop" src="https://i.imgur.com/KURWZO7.png" />
+</div>
+
+#### Mobile
+
+<div align="center">
+<img height="500em" alt="Login Page Print Screen - Mobile" src="https://i.imgur.com/wpCwCQh.png" />
+</div>
+
+### Home Page
+
+#### Desktop
+
+<div align="center">
+<img height="600em" alt="Home Page Print Screen - Desktop" src="https://i.imgur.com/18so0dT.png" />
+</div>
+
+#### Mobile
+
+<div align="center">
+<img height="1000em" alt="Home Page Print Screen - Mobile" src="https://i.imgur.com/GxSbruL.png" />
+</div>
+
+### Management Page
+
+#### Desktop
+
+<div align="center">
+<img height="300em" alt="Management Page Print Screen - Desktop" src="https://i.imgur.com/rKHojaA.png" />
+</div>
+
+#### Mobile
+
+<div align="center">
+<img height="500em" alt="Management Page Print Screen - Mobile" src="https://i.imgur.com/1Dh7DwM.png" />
+</div>
 
 ---
-
-## Troubleshooting
-
-### Database Issues
-
-```bash
-# Drop and recreate
-rails db:drop db:create db:migrate db:seed
-
-# Check migrations
-rails db:migrate:status
-```
-
-### Port Already In Use
-
-```bash
-# Change default port
-rails server -p 3001
-```
-
-### JavaScript Not Working
-
-```bash
-# Rebuild assets
-rails importmap:install
-bundle exec importmap pin all
-```
-
----
-
-## Additional Resources
-
-- [Rails 8.1 Documentation](https://guides.rubyonrails.org/)
-- [PostgreSQL Documentation](https://www.postgresql.org/docs/)
-- [Hotwire Documentation](https://hotwired.dev/)

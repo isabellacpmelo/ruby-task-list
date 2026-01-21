@@ -1,16 +1,16 @@
 <h2 class="text-2xl font-bold text-white mb-5">Minhas Tarefas</h2>
 
-<%= link_to new_task_list_path, class: "inline-flex items-center gap-2 px-5 py-2.5 bg-red-700 text-white rounded-md hover:bg-red-500 transition-colors" do %>
+<%= link_to new_task_list_path, class: "inline-flex items-center gap-2 px-5 py-2.5 bg-green-700 text-white rounded-md hover:bg-green-500 transition-colors" do %>
   <i class="bi bi-plus-lg"></i> Nova Lista
 <% end %>
 
 <div class="mt-5 space-y-4">
   <% if @task_lists.any? %>
     <% @task_lists.each do |task_list| %>
-      <div class="bg-gray-800 border border-gray-700 rounded-lg shadow-lg overflow-hidden">
+      <div class="bg-gray-800 border border-gray-700 rounded-lg shadow-lg overflow-auto">
         <!-- Header -->
-        <div class="flex items-center justify-between p-4 bg-gray-750 cursor-pointer hover:bg-gray-700 transition-colors" onclick="toggleList(<%= task_list.id %>)">
-          <div class="flex items-center gap-3">
+        <div class="md:flex items-center justify-between p-4 bg-gray-750 cursor-pointer hover:bg-gray-700 transition-colors" onclick="toggleList(<%= task_list.id %>)">
+          <div class="flex items-center gap-3 mb-4 md:mb-0">
             <span class="text-gray-400 transition-transform" id="icon-<%= task_list.id %>">
               <i class="bi bi-chevron-down"></i>
             </span>
@@ -21,20 +21,20 @@
               <% end %>
             </div>
           </div>
-          <div class="flex items-center gap-3">
+          <div class="flex flex-col md:flex-row items-center gap-3">
             <div class="flex items-center gap-2">
               <span class="px-3 py-1 bg-gray-700 text-gray-300 rounded-full text-xs font-medium">
                 <%= task_list.completed_tasks_count %>/<%= task_list.tasks_count %> concluídas
               </span>
-              <span class="px-3 py-1 bg-red-700/50 text-red-400 rounded-full text-xs font-medium">
+              <span class="px-3 py-1 bg-green-700/50 text-green-400 rounded-full text-xs font-medium">
                 <%= task_list.completion_percentage %>%
               </span>
             </div>
             <div class="flex gap-1" onclick="event.stopPropagation()">
-              <%= link_to new_task_list_task_path(task_list), class: "p-2 bg-red-700 text-white rounded hover:bg-red-500 transition-colors", title: "Adicionar Tarefa" do %>
+              <%= link_to new_task_list_task_path(task_list), class: "p-2 text-green-300 rounded hover:text-green-500 bg-gray-600 transition-colors hover:bg-gray-500", title: "Adicionar Tarefa" do %>
                 <i class="bi bi-plus"></i>
               <% end %>
-              <%= link_to edit_task_list_path(task_list), class: "p-2 bg-gray-600 text-white rounded hover:bg-gray-500 transition-colors", title: "Editar Lista" do %>
+              <%= link_to edit_task_list_path(task_list), class: "p-2 bg-gray-600 text-yellow-300 hover:text-yellow-500 rounded hover:bg-gray-500 transition-colors", title: "Editar Lista" do %>
                 <i class="bi bi-pencil"></i>
               <% end %>
               <%= button_to task_list_path(task_list), method: :delete, data: { confirm: "Excluir esta lista e todas as suas tarefas?" }, class: "p-2 bg-gray-700 text-red-400 rounded hover:bg-red-700 hover:text-white transition-colors cursor-pointer", title: "Excluir Lista" do %>
@@ -54,7 +54,7 @@
                     <input type="checkbox" 
                            <%= checked_attribute(task.completed) %> 
                            onchange="toggleTask(<%= task_list.id %>, <%= task.id %>, this)"
-                           class="w-5 h-5 rounded border-gray-600 bg-gray-700 text-red-500 focus:ring-red-500 cursor-pointer">
+                           class="w-5 h-5 rounded border-gray-600 bg-gray-700 text-green-500 focus:ring-green-500 cursor-pointer">
                     <div>
                       <p class="font-medium text-white <%= 'line-through' if task.completed %>"><%= task.title %></p>
                       <% if task.description.present? %>
@@ -74,7 +74,7 @@
                     </div>
                   </div>
                   <div class="flex gap-1">
-                    <%= link_to edit_task_list_task_path(task_list, task), class: "p-2 bg-gray-600 text-white rounded hover:bg-gray-500 transition-colors" do %>
+                    <%= link_to edit_task_list_task_path(task_list, task), class: "p-2 bg-gray-600 text-yellow-300 hover:text-yellow-500 rounded hover:bg-gray-500 transition-colors" do %>
                       <i class="bi bi-pencil"></i>
                     <% end %>
                     <%= button_to task_list_task_path(task_list, task), method: :delete, data: { confirm: "Excluir esta tarefa?" }, class: "p-2 bg-gray-700 text-red-400 rounded hover:bg-red-700 hover:text-white transition-colors cursor-pointer" do %>
@@ -86,7 +86,9 @@
             </div>
           <% else %>
             <div class="p-8 text-center text-gray-400">
-              <p>Nenhuma tarefa ainda. <%= link_to "Adicionar uma", new_task_list_task_path(task_list), class: "text-red-400 hover:underline" %></p>
+              <p>Nenhuma tarefa ainda.</p>
+              <p><%= link_to "+ Adicionar", new_task_list_task_path(task_list), class: "text-green-500 hover:underline" %>
+              </p>
             </div>
           <% end %>
         </div>
@@ -97,7 +99,7 @@
       <div class="text-6xl mb-4"><i class="bi bi-clipboard2 text-gray-500"></i></div>
       <h3 class="text-xl font-semibold text-white mb-2">Nenhuma lista de tarefas ainda</h3>
       <p class="text-gray-400">Crie sua primeira lista para começar!</p>
-      <%= link_to new_task_list_path, class: "inline-block mt-4 px-5 py-2.5 bg-red-700 text-white rounded-md hover:bg-red-500 transition-colors" do %>
+      <%= link_to new_task_list_path, class: "inline-block mt-4 px-5 py-2.5 bg-green-700 text-white rounded-md hover:bg-green-500 transition-colors" do %>
         <i class="bi bi-plus-lg"></i> Criar Lista
       <% end %>
     </div>

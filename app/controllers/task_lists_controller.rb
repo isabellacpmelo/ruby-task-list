@@ -1,13 +1,9 @@
 class TaskListsController < ApplicationController
-  before_action :set_task_list, only: %i[ show edit update destroy ]
+  before_action :set_task_list, only: %i[ edit update destroy ]
 
   # GET /task_lists or /task_lists.json
   def index
     @task_lists = current_user.task_lists.includes(:tasks)
-  end
-
-  # GET /task_lists/1 or /task_lists/1.json
-  def show
   end
 
   # GET /task_lists/new
