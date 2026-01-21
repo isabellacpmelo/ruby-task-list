@@ -8,6 +8,7 @@ A modern task management application built with Ruby on Rails 8.1.2 and PostgreS
 <a href="https://ruby-task-list.up.railway.app/">Clique aqui para acessar o site</a>
 
 </br>
+</br>
 </div>
 
 ![Ruby](https://img.shields.io/badge/Ruby-3.4.0+-CC342D?logo=ruby&logoColor=white)
