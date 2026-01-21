@@ -98,16 +98,18 @@ A modern task management application built with Ruby on Rails 8.1.2 and PostgreS
    ```
 
 6. **Start the server**
+
    ```bash
    rails server
    ```
+
    Access: http://localhost:3000
 
-> **Tip**: For development with CSS auto-reload:
->
-> ```bash
-> rails tailwindcss:watch
-> ```
+7. **For development with CSS auto-reload**
+
+   ```bash
+   rails tailwindcss:watch
+   ```
 
 ---
 
