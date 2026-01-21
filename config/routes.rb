@@ -1,5 +1,13 @@
 Rails.application.routes.draw do
-  resources :task_lists do
+  # Autentication
+  get "login", to: "sessions#new", as: :login
+  post "login", to: "sessions#create"
+  delete "logout", to: "sessions#destroy", as: :logout
+
+  # Admin
+  get "admin/users", to: "admin#users", as: :admin_users
+
+  resources :task_lists, path: "home" do
     resources :tasks, only: [ :index, :create, :destroy, :update, :new, :edit, :show ]
   end
 

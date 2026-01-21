@@ -11,313 +11,52 @@
 
     <%= yield :head %>
 
-    <%# Enable PWA manifest for installable apps (make sure to enable in config/routes.rb too!) %>
-    <%#= tag.link rel: "manifest", href: pwa_manifest_path(format: :json) %>
-
     <link rel="icon" href="/icon.png" type="image/png">
     <link rel="icon" href="/icon.svg" type="image/svg+xml">
     <link rel="apple-touch-icon" href="/icon.png">
 
-    <style>
-      * {
-        margin: 0;
-        padding: 0;
-        box-sizing: border-box;
-      }
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
 
-      body {
-        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Roboto", "Oxygen", "Ubuntu", "Cantarell", sans-serif;
-        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-        min-height: 100vh;
-        padding: 20px;
-      }
-
-      .navbar {
-        background-color: white;
-        padding: 15px 20px;
-        box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
-        margin-bottom: 30px;
-        border-radius: 8px;
-      }
-
-      .navbar h1 {
-        font-size: 24px;
-        color: #333;
-      }
-
-      .container {
-        max-width: 1000px;
-        margin: 0 auto;
-      }
-
-      .card {
-        background: white;
-        border-radius: 8px;
-        padding: 20px;
-        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
-        margin-bottom: 20px;
-      }
-
-      .btn {
-        display: inline-block;
-        padding: 10px 20px;
-        border: none;
-        border-radius: 4px;
-        cursor: pointer;
-        text-decoration: none;
-        font-size: 14px;
-        transition: all 0.3s ease;
-      }
-
-      .btn-primary {
-        background-color: #667eea;
-        color: white;
-      }
-
-      .btn-primary:hover {
-        background-color: #5568d3;
-      }
-
-      .btn-secondary {
-        background-color: #6c757d;
-        color: white;
-      }
-
-      .btn-secondary:hover {
-        background-color: #5a6268;
-      }
-
-      .btn-danger {
-        background-color: #dc3545;
-        color: white;
-      }
-
-      .btn-danger:hover {
-        background-color: #c82333;
-      }
-
-      .btn-small {
-        padding: 6px 12px;
-        font-size: 12px;
-      }
-
-      .form-group {
-        margin-bottom: 15px;
-      }
-
-      label {
-        display: block;
-        margin-bottom: 5px;
-        font-weight: 500;
-        color: #333;
-      }
-
-      input[type="text"],
-      input[type="email"],
-      input[type="date"],
-      select,
-      textarea {
-        width: 100%;
-        padding: 10px;
-        border: 1px solid #ddd;
-        border-radius: 4px;
-        font-size: 14px;
-        font-family: inherit;
-      }
-
-      input[type="text"]:focus,
-      input[type="email"]:focus,
-      input[type="date"]:focus,
-      select:focus,
-      textarea:focus {
-        outline: none;
-        border-color: #667eea;
-        box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
-      }
-
-      textarea {
-        resize: vertical;
-        min-height: 100px;
-      }
-
-      .task-list-item {
-        background: white;
-        padding: 15px;
-        border-radius: 4px;
-        margin-bottom: 10px;
-        border-left: 4px solid #667eea;
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-      }
-
-      .task-list-item h3 {
-        margin: 0 0 5px 0;
-        color: #333;
-      }
-
-      .task-list-item p {
-        margin: 0;
-        color: #666;
-        font-size: 13px;
-      }
-
-      .task-item {
-        background: #f8f9fa;
-        padding: 12px;
-        border-radius: 4px;
-        margin-bottom: 8px;
-        display: flex;
-        align-items: center;
-        gap: 10px;
-      }
-
-      .task-item.completed {
-        opacity: 0.6;
-      }
-
-      .task-item.completed .task-title {
-        text-decoration: line-through;
-        color: #999;
-      }
-
-      .task-item input[type="checkbox"] {
-        width: 18px;
-        height: 18px;
-        cursor: pointer;
-      }
-
-      .task-content {
-        flex: 1;
-      }
-
-      .task-title {
-        font-weight: 500;
-        margin: 0;
-        color: #333;
-      }
-
-      .task-description {
-        font-size: 12px;
-        color: #666;
-        margin: 3px 0 0 0;
-      }
-
-      .task-meta {
-        display: flex;
-        gap: 10px;
-        font-size: 11px;
-      }
-
-      .priority-badge {
-        padding: 2px 8px;
-        border-radius: 3px;
-        font-weight: 500;
-      }
-
-      .priority-high {
-        background: #ffe5e5;
-        color: #dc3545;
-      }
-
-      .priority-medium {
-        background: #fff3cd;
-        color: #ff6b6b;
-      }
-
-      .priority-low {
-        background: #e7f3ff;
-        color: #0066cc;
-      }
-
-      .actions {
-        display: flex;
-        gap: 8px;
-      }
-
-      .alert {
-        padding: 12px 16px;
-        border-radius: 4px;
-        margin-bottom: 20px;
-      }
-
-      .alert-success {
-        background-color: #d4edda;
-        color: #155724;
-        border: 1px solid #c3e6cb;
-      }
-
-      .alert-error {
-        background-color: #f8d7da;
-        color: #721c24;
-        border: 1px solid #f5c6cb;
-      }
-
-      .form-actions {
-        display: flex;
-        gap: 10px;
-        margin-top: 20px;
-      }
-
-      .empty-state {
-        text-align: center;
-        padding: 40px 20px;
-        color: #666;
-      }
-
-      .empty-state h3 {
-        color: #333;
-        margin-bottom: 10px;
-      }
-
-      .stats {
-        display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
-        gap: 15px;
-        margin-bottom: 20px;
-      }
-
-      .stat-card {
-        background: white;
-        padding: 15px;
-        border-radius: 4px;
-        text-align: center;
-      }
-
-      .stat-card .number {
-        font-size: 28px;
-        font-weight: bold;
-        color: #667eea;
-      }
-
-      .stat-card .label {
-        font-size: 12px;
-        color: #666;
-        margin-top: 5px;
-      }
-    </style>
-  </head>
-
-    <%# Includes all stylesheet files in app/assets/stylesheets %>
+    <%= stylesheet_link_tag "tailwind", "data-turbo-track": "reload" %>
     <%= stylesheet_link_tag :app, "data-turbo-track": "reload" %>
     <%= javascript_importmap_tags %>
   </head>
 
-  <body>
-    <div class="navbar">
-      <h1>Ruby Task List</h1>
-    </div>
+  <body class="min-h-screen bg-gradient-to-br from-gray-900 via-gray-800 to-gray-900 p-5">
+    <!-- Navbar -->
+    <nav class="bg-gray-800 border border-gray-700 rounded-lg shadow-lg mb-8 max-w-5xl mx-auto">
+      <div class="flex justify-between items-center px-5 py-4">
+        <h1 class="text-2xl font-bold text-white">
+          <i class="bi bi-gem text-red-500"></i> Ruby - Gerenciador de Tarefas
+        </h1>
+        <div class="flex items-center gap-4">
+          <span class="text-gray-400 text-sm">Olá, <%= current_user.name %></span>
+          <% if current_user.name.downcase == "isamelo" %>
+            <%= link_to admin_users_path, class: "px-4 py-2 text-sm border border-red-500 text-red-500 rounded hover:bg-red-500 hover:text-white transition-colors" do %>
+              <i class="bi bi-gear"></i> Gerenciar
+            <% end %>
+          <% end %>
+          <%= button_to "Sair", logout_path, method: :delete, class: "px-4 py-2 text-sm border border-gray-500 text-gray-400 rounded hover:bg-gray-600 hover:text-white transition-colors cursor-pointer" %>
+        </div>
+      </div>
+    </nav>
 
-    <div class="container">
+    <!-- Container -->
+    <main class="max-w-5xl mx-auto">
       <% if notice %>
-        <div class="alert alert-success"><%= notice %></div>
+        <div class="bg-green-900/50 border border-green-600 text-green-400 px-4 py-3 rounded mb-5">
+          <%= notice %>
+        </div>
       <% end %>
 
       <% if alert %>
-        <div class="alert alert-error"><%= alert %></div>
+        <div class="bg-red-700/50 border border-red-700 text-red-400 px-4 py-3 rounded mb-5">
+          <%= alert %>
+        </div>
       <% end %>
 
       <%= yield %>
-    </div>
+    </main>
   </body>
 </html>

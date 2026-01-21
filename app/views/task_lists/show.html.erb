@@ -1,65 +1,91 @@
-<div style="margin-bottom: 20px;">
-  <%= link_to "← Back to Lists", task_lists_path, class: "btn btn-secondary" %>
-</div>
+<%= link_to task_lists_path, class: "inline-flex items-center gap-1 text-white hover:text-gray-200 mb-5" do %>
+  <i class="bi bi-arrow-left"></i> Voltar
+<% end %>
 
-<div class="card">
-  <h1><%= @task_list.title %></h1>
-  <p style="color: #666; margin-top: 10px;"><%= @task_list.description %></p>
-
-  <div class="stats">
-    <div class="stat-card">
-      <div class="number"><%= @task_list.tasks_count %></div>
-      <div class="label">Total Tasks</div>
+<div class="bg-white rounded-lg shadow-md p-6">
+  <div class="flex justify-between items-start mb-5">
+    <div>
+      <h2 class="text-2xl font-bold text-gray-800"><%= @task_list.title %></h2>
+      <% if @task_list.description.present? %>
+        <p class="text-gray-500 mt-1"><%= @task_list.description %></p>
+      <% end %>
     </div>
-    <div class="stat-card">
-      <div class="number"><%= @task_list.completed_tasks_count %></div>
-      <div class="label">Completed</div>
-    </div>
-    <div class="stat-card">
-      <div class="number"><%= @task_list.pending_tasks_count %></div>
-      <div class="label">Pending</div>
-    </div>
-    <div class="stat-card">
-      <div class="number"><%= @task_list.completion_percentage %>%</div>
-      <div class="label">Progress</div>
+    <div class="flex gap-3">
+      <div class="text-center px-4 py-2 bg-indigo-100 rounded-lg">
+        <div class="text-2xl font-bold text-indigo-600"><%= @task_list.tasks_count %></div>
+        <div class="text-xs text-gray-500">Total</div>
+      </div>
+      <div class="text-center px-4 py-2 bg-green-100 rounded-lg">
+        <div class="text-2xl font-bold text-green-600"><%= @task_list.completed_tasks_count %></div>
+        <div class="text-xs text-gray-500">Concluídas</div>
+      </div>
+      <div class="text-center px-4 py-2 bg-yellow-100 rounded-lg">
+        <div class="text-2xl font-bold text-yellow-600"><%= @task_list.tasks_count - @task_list.completed_tasks_count %></div>
+        <div class="text-xs text-gray-500">Pendentes</div>
+      </div>
     </div>
   </div>
 
-  <div style="display: flex; gap: 10px; margin-top: 20px;">
-    <%= link_to "➕ Add Task", new_task_list_task_path(@task_list), class: "btn btn-primary" %>
-    <%= link_to "✏️ Edit", edit_task_list_path(@task_list), class: "btn btn-secondary" %>
-    <%= button_to "🗑️ Delete", task_list_path(@task_list), method: :delete, data: { confirm: "Delete this list?" }, class: "btn btn-danger" %>
+  <div class="flex gap-3 mb-5">
+    <%= link_to new_task_list_task_path(@task_list), class: "inline-flex items-center gap-2 px-4 py-2 bg-indigo-500 text-white rounded-md hover:bg-indigo-600 transition-colors" do %>
+      <i class="bi bi-plus-lg"></i> Adicionar Tarefa
+    <% end %>
+    <%= link_to edit_task_list_path(@task_list), class: "inline-flex items-center gap-2 px-4 py-2 bg-gray-500 text-white rounded-md hover:bg-gray-600 transition-colors" do %>
+      <i class="bi bi-pencil"></i> Editar
+    <% end %>
+    <%= button_to task_list_path(@task_list), method: :delete, data: { confirm: "Excluir esta lista?" }, class: "inline-flex items-center gap-2 px-4 py-2 bg-red-500 text-white rounded-md hover:bg-red-700 transition-colors cursor-pointer" do %>
+      <i class="bi bi-trash"></i> Excluir
+    <% end %>
   </div>
 </div>
 
-<div style="margin-top: 20px;">
-  <h3>Tasks</h3>
+<div class="mt-5">
+  <h3 class="text-lg font-semibold text-white mb-3">Tarefas</h3>
 
   <% if @task_list.tasks.any? %>
-    <% @task_list.tasks.ordered.each do |task| %>
-      <div class="task-item <%= 'completed' if task.completed %>">
-        <input type="checkbox" <%= checked_attribute(task.completed) %> onchange="toggleTask(<%= task.id %>, this)">
-        <div class="task-content">
-          <p class="task-title"><%= task.title %></p>
-          <p class="task-description"><%= task.description %></p>
-          <div class="task-meta">
-            <span class="priority-badge priority-<%= priority_name(task.priority) %>">
-              <%= priority_label(task.priority) %>
-            </span>
-            <% if task.due_date %>
-              <span>📅 <%= task.due_date.strftime("%b %d, %Y") %></span>
+    <div class="bg-white rounded-lg shadow-md divide-y divide-gray-100">
+      <% @task_list.tasks.ordered.each do |task| %>
+        <div class="flex items-center justify-between p-4 hover:bg-gray-50 <%= 'opacity-60' if task.completed %>">
+          <div class="flex items-center gap-3">
+            <input type="checkbox" 
+                   <%= checked_attribute(task.completed) %> 
+                   onchange="toggleTask(<%= task.id %>, this)"
+                   class="w-5 h-5 rounded border-gray-300 text-indigo-500 focus:ring-indigo-500 cursor-pointer">
+            <div>
+              <p class="font-medium text-gray-800 <%= 'line-through' if task.completed %>"><%= task.title %></p>
+              <% if task.description.present? %>
+                <p class="text-sm text-gray-500"><%= task.description %></p>
+              <% end %>
+              <div class="flex items-center gap-2 mt-1">
+                <% priority_colors = { 'low' => 'bg-green-100 text-green-700', 'medium' => 'bg-yellow-100 text-yellow-700', 'high' => 'bg-red-100 text-red-700' } %>
+                <span class="px-2 py-0.5 rounded text-xs font-medium <%= priority_colors[priority_name(task.priority)] %>">
+                  <%= priority_label(task.priority) %>
+                </span>
+                <% if task.due_date %>
+                  <span class="text-xs text-gray-500 flex items-center gap-1">
+                    <i class="bi bi-calendar"></i> <%= task.due_date.strftime("%d/%m/%Y") %>
+                  </span>
+                <% end %>
+              </div>
+            </div>
+          </div>
+          <div class="flex gap-1">
+            <%= link_to edit_task_list_task_path(@task_list, task), class: "p-2 bg-gray-500 text-white rounded hover:bg-gray-600 transition-colors" do %>
+              <i class="bi bi-pencil"></i>
+            <% end %>
+            <%= button_to task_list_task_path(@task_list, task), method: :delete, data: { confirm: "Excluir?" }, class: "p-2 bg-red-500 text-white rounded hover:bg-red-700 transition-colors cursor-pointer" do %>
+              <i class="bi bi-trash"></i>
             <% end %>
           </div>
         </div>
-        <div class="actions">
-          <%= link_to "✏️", edit_task_list_task_path(@task_list, task), class: "btn btn-secondary btn-small" %>
-          <%= button_to "🗑️", task_list_task_path(@task_list, task), method: :delete, data: { confirm: "Delete?" }, class: "btn btn-danger btn-small" %>
-        </div>
-      </div>
-    <% end %>
+      <% end %>
+    </div>
   <% else %>
-    <div class="empty-state">
-      <p>No tasks yet. <%= link_to "Add one", new_task_list_task_path(@task_list) %></p>
+    <div class="bg-white rounded-lg shadow-md p-8 text-center">
+      <p class="text-gray-500">Nenhuma tarefa ainda.</p>
+      <%= link_to new_task_list_task_path(@task_list), class: "inline-block mt-3 text-indigo-500 hover:underline" do %>
+        Adicionar primeira tarefa
+      <% end %>
     </div>
   <% end %>
 </div>
@@ -68,7 +94,7 @@
   function toggleTask(taskId, checkbox) {
     const form = document.createElement('form');
     form.method = 'POST';
-    form.action = `/task_lists/<%= @task_list.id %>/tasks/${taskId}`;
+    form.action = `/home/<%= @task_list.id %>/tasks/${taskId}`;
     form.innerHTML = `
       <input type="hidden" name="_method" value="PATCH">
       <input type="hidden" name="authenticity_token" value="<%= form_authenticity_token %>">

@@ -26,7 +26,7 @@ class TasksController < ApplicationController
 
     respond_to do |format|
       if @task.save
-        format.html { redirect_to [ @task_list, @task ], notice: "Task was successfully created." }
+        format.html { redirect_to task_lists_path, notice: "Tarefa criada com sucesso." }
         format.json { render :show, status: :created, location: [ @task_list, @task ] }
       else
         format.html { render :new, status: :unprocessable_entity }
@@ -39,7 +39,7 @@ class TasksController < ApplicationController
   def update
     respond_to do |format|
       if @task.update(task_params)
-        format.html { redirect_to [ @task_list, @task ], notice: "Task was successfully updated.", status: :see_other }
+        format.html { redirect_to task_lists_path, notice: "Tarefa atualizada com sucesso.", status: :see_other }
         format.json { render :show, status: :ok, location: [ @task_list, @task ] }
       else
         format.html { render :edit, status: :unprocessable_entity }
@@ -53,7 +53,7 @@ class TasksController < ApplicationController
     @task.destroy!
 
     respond_to do |format|
-      format.html { redirect_to [ @task_list, :tasks ], notice: "Task was successfully destroyed.", status: :see_other }
+      format.html { redirect_to task_lists_path, notice: "Tarefa excluída com sucesso.", status: :see_other }
       format.json { head :no_content }
     end
   end

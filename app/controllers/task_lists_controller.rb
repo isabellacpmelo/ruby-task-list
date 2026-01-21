@@ -1,10 +1,9 @@
 class TaskListsController < ApplicationController
   before_action :set_task_list, only: %i[ show edit update destroy ]
-  before_action :set_user
 
   # GET /task_lists or /task_lists.json
   def index
-    @task_lists = @user.task_lists
+    @task_lists = current_user.task_lists.includes(:tasks)
   end
 
   # GET /task_lists/1 or /task_lists/1.json
@@ -13,7 +12,7 @@ class TaskListsController < ApplicationController
 
   # GET /task_lists/new
   def new
-    @task_list = @user.task_lists.build
+    @task_list = current_user.task_lists.build
   end
 
   # GET /task_lists/1/edit
@@ -22,11 +21,11 @@ class TaskListsController < ApplicationController
 
   # POST /task_lists or /task_lists.json
   def create
-    @task_list = @user.task_lists.build(task_list_params)
+    @task_list = current_user.task_lists.build(task_list_params)
 
     respond_to do |format|
       if @task_list.save
-        format.html { redirect_to @task_list, notice: "Task list was successfully created." }
+        format.html { redirect_to task_lists_path, notice: "Lista criada com sucesso." }
         format.json { render :show, status: :created, location: @task_list }
       else
         format.html { render :new, status: :unprocessable_entity }
@@ -39,7 +38,7 @@ class TaskListsController < ApplicationController
   def update
     respond_to do |format|
       if @task_list.update(task_list_params)
-        format.html { redirect_to @task_list, notice: "Task list was successfully updated.", status: :see_other }
+        format.html { redirect_to task_lists_path, notice: "Lista atualizada com sucesso.", status: :see_other }
         format.json { render :show, status: :ok, location: @task_list }
       else
         format.html { render :edit, status: :unprocessable_entity }
@@ -53,18 +52,14 @@ class TaskListsController < ApplicationController
     @task_list.destroy!
 
     respond_to do |format|
-      format.html { redirect_to task_lists_path, notice: "Task list was successfully destroyed.", status: :see_other }
+      format.html { redirect_to task_lists_path, notice: "Lista excluída com sucesso.", status: :see_other }
       format.json { head :no_content }
     end
   end
 
   private
-    def set_user
-      @user = User.first || User.create!(name: "Default User", email: "user@example.com")
-    end
-
     def set_task_list
-      @task_list = TaskList.find(params.expect(:id))
+      @task_list = current_user.task_lists.find(params.expect(:id))
     end
 
     def task_list_params
