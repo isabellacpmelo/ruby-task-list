@@ -27,7 +27,14 @@ A modern task management application built with Ruby on Rails 8.1.2 and PostgreS
    bundle install
    ```
 
-3. **Setup database**
+3. **Setup Start database using Docker**
+
+```bash
+# Build and start containers
+docker-compose up -d
+```
+
+4. **Setup database**
 
    ```bash
    rails db:create
@@ -35,25 +42,11 @@ A modern task management application built with Ruby on Rails 8.1.2 and PostgreS
    rails db:seed
    ```
 
-4. **Start the development server**
+5. **Start the development server**
    ```bash
    rails server
    # Server runs on http://localhost:3000
    ```
-
-### Using Docker
-
-```bash
-# Build and start containers
-docker-compose up
-
-# In another terminal, setup database
-docker-compose exec web rails db:create
-docker-compose exec web rails db:migrate
-docker-compose exec web rails db:seed
-
-# Access at http://localhost:3000
-```
 
 ---
 
