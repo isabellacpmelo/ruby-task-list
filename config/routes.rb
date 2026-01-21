@@ -8,7 +8,7 @@ Rails.application.routes.draw do
   get "admin/users", to: "admin#users", as: :admin_users
 
   resources :task_lists, path: "home" do
-    resources :tasks, only: [ :index, :create, :destroy, :update, :new, :edit, :show ]
+    resources :tasks, only: [ :create, :destroy, :update, :new, :edit ]
   end
 
   get "up" => "rails/health#show", as: :rails_health_check

@@ -1,15 +1,6 @@
 class TasksController < ApplicationController
   before_action :set_task_list
-  before_action :set_task, only: %i[ show edit update destroy ]
-
-  # GET /task_lists/1/tasks or /task_lists/1/tasks.json
-  def index
-    @tasks = @task_list.tasks
-  end
-
-  # GET /task_lists/1/tasks/1 or /task_lists/1/tasks/1.json
-  def show
-  end
+  before_action :set_task, only: %i[ edit update destroy ]
 
   # GET /task_lists/1/tasks/new
   def new
