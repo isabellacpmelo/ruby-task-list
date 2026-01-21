@@ -1,1 +1,5 @@
 @import "tailwindcss";
+/* Force green color for checkboxes */
+input[type="checkbox"] {
+  accent-color: rgb(34, 197, 94);
+}

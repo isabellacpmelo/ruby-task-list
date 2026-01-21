@@ -54,7 +54,7 @@
                     <input type="checkbox" 
                            <%= checked_attribute(task.completed) %> 
                            onchange="toggleTask(<%= task_list.id %>, <%= task.id %>, this)"
-                           class="w-5 h-5 rounded border-gray-600 bg-gray-700 text-red-500 focus:ring-red-500 cursor-pointer">
+                           class="w-5 h-5 rounded border-gray-600 bg-gray-700 text-green-500 focus:ring-green-500 cursor-pointer">
                     <div>
                       <p class="font-medium text-white <%= 'line-through' if task.completed %>"><%= task.title %></p>
                       <% if task.description.present? %>
