@@ -2,6 +2,14 @@
 
 A modern task management application built with Ruby on Rails 8.1.2 and PostgreSQL. Features a dark carbon theme interface in Portuguese, multi-user support, list organization, priority levels, and completion tracking.
 
+<div align="center">
+<a href="https://ruby-task-list.up.railway.app/"><img height="355em" alt="The internet monitor" src="https://i.imgur.com/wskv5Ns.gif" /></a>
+</br>
+<a href="https://ruby-task-list.up.railway.app/">Clique aqui para acessar o site</a>
+
+</br>
+</div>
+
 ![Ruby](https://img.shields.io/badge/Ruby-3.4.0+-CC342D?logo=ruby&logoColor=white)
 ![Rails](https://img.shields.io/badge/Rails-8.1.2-CC0000?logo=rubyonrails&logoColor=white)
 ![PostgreSQL](https://img.shields.io/badge/PostgreSQL-15+-4169E1?logo=postgresql&logoColor=white)
@@ -330,5 +338,49 @@ rails server -p 3001     # Alternative port
 bundle exec rubocop      # Linting
 bundle exec brakeman     # Security scan
 ```
+
+## Screenshots
+
+### Login Page
+
+#### Desktop
+
+<div align="center">
+<img height="300em" alt="Login Page Print Screen - Desktop" src="https://i.imgur.com/KURWZO7.png" />
+</div>
+
+#### Mobile
+
+<div align="center">
+<img height="500em" alt="Login Page Print Screen - Mobile" src="https://i.imgur.com/wpCwCQh.png" />
+</div>
+
+### Home Page
+
+#### Desktop
+
+<div align="center">
+<img height="600em" alt="Home Page Print Screen - Desktop" src="https://i.imgur.com/18so0dT.png" />
+</div>
+
+#### Mobile
+
+<div align="center">
+<img height="1000em" alt="Home Page Print Screen - Mobile" src="https://i.imgur.com/GxSbruL.png" />
+</div>
+
+### Management Page
+
+#### Desktop
+
+<div align="center">
+<img height="300em" alt="Management Page Print Screen - Desktop" src="https://i.imgur.com/rKHojaA.png" />
+</div>
+
+#### Mobile
+
+<div align="center">
+<img height="500em" alt="Management Page Print Screen - Mobile" src="https://i.imgur.com/1Dh7DwM.png" />
+</div>
 
 ---
