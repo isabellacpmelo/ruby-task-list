@@ -7,7 +7,7 @@ Rails.application.routes.draw do
   # Admin
   get "admin/users", to: "admin#users", as: :admin_users
 
-  resources :task_lists do
+  resources :task_lists, path: "home" do
     resources :tasks, only: [ :index, :create, :destroy, :update, :new, :edit, :show ]
   end
 
