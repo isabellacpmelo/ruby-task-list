@@ -1,34 +1,35 @@
-<h2>Criar Nova Lista</h2>
+<%= link_to task_lists_path, class: "inline-flex items-center gap-1 text-white hover:text-gray-200 mb-5" do %>
+  <i class="bi bi-arrow-left"></i> Voltar
+<% end %>
 
-<%= form_with(model: @task_list, local: true) do |form| %>
-  <% if @task_list.errors.any? %>
-    <div id="error_explanation">
-      <h2><%= pluralize(@task_list.errors.count, "erro") %> impediram que esta lista fosse salva:</h2>
-      <ul>
-        <% @task_list.errors.full_messages.each do |message| %>
-          <li><%= message %></li>
-        <% end %>
-      </ul>
+<div class="bg-white rounded-lg shadow-md p-6">
+  <h2 class="text-xl font-bold text-gray-800 mb-5">Criar Nova Lista</h2>
+
+  <%= form_with(model: @task_list, local: true) do |form| %>
+    <% if @task_list.errors.any? %>
+      <div class="bg-red-100 border border-red-400 text-red-700 px-4 py-3 rounded mb-5">
+        <h3 class="font-semibold"><%= pluralize(@task_list.errors.count, "erro") %> impediram que esta lista fosse salva:</h3>
+        <ul class="list-disc list-inside mt-2">
+          <% @task_list.errors.full_messages.each do |message| %>
+            <li><%= message %></li>
+          <% end %>
+        </ul>
+      </div>
+    <% end %>
+
+    <div class="mb-4">
+      <%= form.label :title, "Título", class: "block mb-2 font-medium text-gray-700" %>
+      <%= form.text_field :title, placeholder: "Nome da sua lista", class: "w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:border-indigo-500 focus:ring-2 focus:ring-indigo-200" %>
+    </div>
+
+    <div class="mb-4">
+      <%= form.label :description, "Descrição", class: "block mb-2 font-medium text-gray-700" %>
+      <%= form.text_area :description, placeholder: "Descrição opcional", rows: 3, class: "w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:border-indigo-500 focus:ring-2 focus:ring-indigo-200" %>
+    </div>
+
+    <div class="flex gap-3 mt-6">
+      <%= form.submit "Criar Lista", class: "px-5 py-2.5 bg-indigo-500 text-white rounded-md hover:bg-indigo-600 transition-colors cursor-pointer" %>
+      <%= link_to "Cancelar", task_lists_path, class: "px-5 py-2.5 bg-gray-500 text-white rounded-md hover:bg-gray-600 transition-colors" %>
     </div>
   <% end %>
-
-  <div class="form-group">
-    <%= form.label :title, "Título" %>
-    <%= form.text_field :title, placeholder: "Ex: Lista de Compras" %>
-  </div>
-
-  <div class="form-group">
-    <%= form.label :description, "Descrição" %>
-    <%= form.text_area :description, placeholder: "Adicione uma descrição (opcional)" %>
-  </div>
-
-  <div class="form-group">
-    <%= form.label :user_id, "Usuário" %>
-    <%= form.collection_select :user_id, User.all, :id, :name %>
-  </div>
-
-  <div class="form-actions">
-    <%= form.submit "Criar Lista", class: "btn btn-primary" %>
-    <%= link_to "Cancelar", task_lists_path, class: "btn btn-secondary" %>
-  </div>
-<% end %>
+</div>

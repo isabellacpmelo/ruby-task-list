@@ -1,45 +1,49 @@
-<div class="login-container">
-  <div class="login-card">
-    <div class="login-header">
-      <h1>💥Ruby Gerenciador de Tarefas</h1>
-      <p>Entre com seu usuário ou crie uma nova conta</p>
+<div class="w-full max-w-md">
+  <div class="bg-white rounded-xl p-10 shadow-2xl">
+    <div class="text-center mb-8">
+      <h1 class="text-3xl font-bold text-gray-800 mb-2">
+        <i class="bi bi-gem text-red-700"></i> Ruby
+      </h1>
+      <p class="text-gray-600 text-sm">Entre com seu usuário ou crie uma nova conta</p>
     </div>
 
     <% if flash[:alert] %>
-      <div class="alert alert-danger">
+      <div class="bg-red-100 border border-red-400 text-red-700 px-4 py-3 rounded mb-5 text-sm">
         <%= flash[:alert] %>
       </div>
     <% end %>
 
     <% if flash[:notice] %>
-      <div class="alert alert-success">
+      <div class="bg-green-100 border border-green-400 text-green-700 px-4 py-3 rounded mb-5 text-sm">
         <%= flash[:notice] %>
       </div>
     <% end %>
 
     <%= form_with url: login_path, method: :post, local: true do |form| %>
-      <div class="form-group">
-        <%= form.label :name, "Nome de Usuário" %>
+      <div class="mb-5">
+        <%= form.label :name, "Nome de Usuário", class: "block mb-2 font-semibold text-gray-700 text-sm" %>
         <%= form.text_field :name, 
             value: @user&.name,
             placeholder: "Digite seu nome", 
             required: true,
-            autofocus: true %>
+            autofocus: true,
+            class: "w-full px-4 py-3 border-2 border-gray-200 rounded-lg text-base focus:outline-none focus:border-indigo-500 focus:ring-2 focus:ring-indigo-200 transition-all" %>
       </div>
 
-      <div class="form-group">
-        <%= form.label :email, "Email" %>
+      <div class="mb-5">
+        <%= form.label :email, "Email", class: "block mb-2 font-semibold text-gray-700 text-sm" %>
         <%= form.email_field :email, 
             value: @user&.email,
             placeholder: "Digite seu email", 
-            required: true %>
+            required: true,
+            class: "w-full px-4 py-3 border-2 border-gray-200 rounded-lg text-base focus:outline-none focus:border-indigo-500 focus:ring-2 focus:ring-indigo-200 transition-all" %>
       </div>
 
-      <div class="form-actions">
-        <%= form.submit "Entrar / Criar Conta", class: "btn btn-primary btn-block" %>
+      <div class="mt-6">
+        <%= form.submit "Entrar / Criar Conta", class: "w-full py-4 px-6 bg-gradient-to-r from-indigo-500 to-purple-600 text-white font-semibold rounded-lg text-base hover:shadow-lg hover:-translate-y-0.5 transition-all cursor-pointer" %>
       </div>
 
-      <div class="login-help">
+      <div class="mt-6 p-4 bg-gray-100 rounded-lg text-sm text-gray-600 leading-relaxed">
         <p><i class="bi bi-lightbulb"></i> <strong>Dica:</strong> Se você já tem uma conta, use o mesmo nome e email. Caso contrário, uma nova conta será criada automaticamente.</p>
       </div>
     <% end %>
