@@ -1,6 +1,6 @@
 <h2>Minhas Tarefas</h2>
 
-<%= link_to "➕ Nova Lista", new_task_list_path, class: "btn btn-primary" %>
+<%= link_to "<i class='bi bi-plus-lg'></i> Nova Lista".html_safe, new_task_list_path, class: "btn btn-primary" %>
 
 <div style="margin-top: 20px;">
   <% if @task_lists.any? %>
@@ -24,9 +24,9 @@
               </span>
             </div>
             <div class="actions" onclick="event.stopPropagation()">
-              <%= link_to "➕", new_task_list_task_path(task_list), class: "btn btn-primary btn-small", title: "Adicionar Tarefa" %>
-              <%= link_to "✏️", edit_task_list_path(task_list), class: "btn btn-secondary btn-small", title: "Editar Lista" %>
-              <%= button_to "🗑️", task_list_path(task_list), method: :delete, data: { confirm: "Excluir esta lista e todas as suas tarefas?" }, class: "btn btn-danger btn-small", title: "Excluir Lista" %>
+              <%= link_to "<i class='bi bi-plus'></i>".html_safe, new_task_list_task_path(task_list), class: "btn btn-primary btn-small", title: "Adicionar Tarefa" %>
+              <%= link_to "<i class='bi bi-pencil'></i>".html_safe, edit_task_list_path(task_list), class: "btn btn-secondary btn-small", title: "Editar Lista" %>
+              <%= button_to "<i class='bi bi-trash'></i>".html_safe, task_list_path(task_list), method: :delete, data: { confirm: "Excluir esta lista e todas as suas tarefas?" }, class: "btn btn-danger btn-small", title: "Excluir Lista" %>
             </div>
           </div>
         </div>
@@ -47,14 +47,14 @@
                     </span>
                     <% if task.due_date %>
                       <span class="due-date <%= 'overdue' if task.due_date < Date.today && !task.completed %>">
-                        📅 <%= task.due_date.strftime("%b %d, %Y") %>
+                        <i class="bi bi-calendar"></i> <%= task.due_date.strftime("%b %d, %Y") %>
                       </span>
                     <% end %>
                   </div>
                 </div>
                 <div class="actions">
-                  <%= link_to "✏️", edit_task_list_task_path(task_list, task), class: "btn btn-secondary btn-small" %>
-                  <%= button_to "🗑️", task_list_task_path(task_list, task), method: :delete, data: { confirm: "Excluir esta tarefa?" }, class: "btn btn-danger btn-small" %>
+                  <%= link_to "<i class='bi bi-pencil'></i>".html_safe, edit_task_list_task_path(task_list, task), class: "btn btn-secondary btn-small" %>
+                  <%= button_to "<i class='bi bi-trash'></i>".html_safe, task_list_task_path(task_list, task), method: :delete, data: { confirm: "Excluir esta tarefa?" }, class: "btn btn-danger btn-small" %>
                 </div>
               </div>
             <% end %>

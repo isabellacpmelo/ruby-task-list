@@ -26,9 +26,9 @@
   </div>
 
   <div style="display: flex; gap: 10px; margin-top: 20px;">
-    <%= link_to "➕ Adicionar Tarefa", new_task_list_task_path(@task_list), class: "btn btn-primary" %>
-    <%= link_to "✏️ Editar", edit_task_list_path(@task_list), class: "btn btn-secondary" %>
-    <%= button_to "🗑️ Excluir", task_list_path(@task_list), method: :delete, data: { confirm: "Excluir esta lista?" }, class: "btn btn-danger" %>
+    <%= link_to "<i class='bi bi-plus-lg'></i> Adicionar Tarefa".html_safe, new_task_list_task_path(@task_list), class: "btn btn-primary" %>
+    <%= link_to "<i class='bi bi-pencil'></i> Editar".html_safe, edit_task_list_path(@task_list), class: "btn btn-secondary" %>
+    <%= button_to "<i class='bi bi-trash'></i> Excluir".html_safe, task_list_path(@task_list), method: :delete, data: { confirm: "Excluir esta lista?" }, class: "btn btn-danger" %>
   </div>
 </div>
 
@@ -47,13 +47,13 @@
               <%= priority_label(task.priority) %>
             </span>
             <% if task.due_date %>
-              <span>📅 <%= task.due_date.strftime("%b %d, %Y") %></span>
+              <span><i class="bi bi-calendar"></i> <%= task.due_date.strftime("%b %d, %Y") %></span>
             <% end %>
           </div>
         </div>
         <div class="actions">
-          <%= link_to "✏️", edit_task_list_task_path(@task_list, task), class: "btn btn-secondary btn-small" %>
-          <%= button_to "🗑️", task_list_task_path(@task_list, task), method: :delete, data: { confirm: "Excluir?" }, class: "btn btn-danger btn-small" %>
+          <%= link_to "<i class='bi bi-pencil'></i>".html_safe, edit_task_list_task_path(@task_list, task), class: "btn btn-secondary btn-small" %>
+          <%= button_to "<i class='bi bi-trash'></i>".html_safe, task_list_task_path(@task_list, task), method: :delete, data: { confirm: "Excluir?" }, class: "btn btn-danger btn-small" %>
         </div>
       </div>
     <% end %>
