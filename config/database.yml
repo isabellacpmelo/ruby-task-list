@@ -17,6 +17,22 @@ test:
   database: ruby_task_list_test
 
 production:
-  <<: *default
-  url: <%= ENV["DATABASE_URL"] %>
-  database: ruby_task_list_production
+  primary:
+    <<: *default
+    url: <%= ENV["DATABASE_URL"] %>
+    database: ruby_task_list_production
+  cable:
+    <<: *default
+    url: <%= ENV["DATABASE_URL"] %>
+    database: ruby_task_list_production
+    migrations_paths: db/cable_migrate
+  cache:
+    <<: *default
+    url: <%= ENV["DATABASE_URL"] %>
+    database: ruby_task_list_production
+    migrations_paths: db/cache_migrate
+  queue:
+    <<: *default
+    url: <%= ENV["DATABASE_URL"] %>
+    database: ruby_task_list_production
+    migrations_paths: db/queue_migrate
