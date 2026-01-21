@@ -15,21 +15,21 @@ module TasksHelper
   def priority_label(priority)
     case priority
     when 0
-      "Low Priority"
+      "Baixa Prioridade"
     when 1
-      "Medium Priority"
+      "Média Prioridade"
     when 2
-      "High Priority"
+      "Alta Prioridade"
     else
-      "Medium Priority"
+      "Média Prioridade"
     end
   end
 
   def priority_options
     [
-      [ "Low Priority", 0 ],
-      [ "Medium Priority", 1 ],
-      [ "High Priority", 2 ]
+      [ "Baixa Prioridade", 0 ],
+      [ "Média Prioridade", 1 ],
+      [ "Alta Prioridade", 2 ]
     ]
   end
 

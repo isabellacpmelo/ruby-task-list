@@ -1,12 +1,12 @@
-<%= link_to "← Back", @task_list, style: "display: inline-block; margin-bottom: 20px;" %>
+<%= link_to "← Voltar", task_lists_path, style: "display: inline-block; margin-bottom: 20px;" %>
 
 <div class="card">
-  <h2>Edit Task</h2>
+  <h2>Editar Tarefa</h2>
 
   <%= form_with(model: [@task_list, @task], local: true) do |form| %>
     <% if @task.errors.any? %>
       <div id="error_explanation">
-        <h2><%= pluralize(@task.errors.count, "error") %> prohibited this task from being saved:</h2>
+        <h2><%= pluralize(@task.errors.count, "erro") %> impediram que esta tarefa fosse salva:</h2>
         <ul>
           <% @task.errors.full_messages.each do |message| %>
             <li><%= message %></li>
@@ -16,36 +16,36 @@
     <% end %>
 
     <div class="form-group">
-      <%= form.label :title %>
+      <%= form.label :title, "Título" %>
       <%= form.text_field :title %>
     </div>
 
     <div class="form-group">
-      <%= form.label :description %>
+      <%= form.label :description, "Descrição" %>
       <%= form.text_area :description %>
     </div>
 
     <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px;">
       <div class="form-group">
-        <%= form.label :priority %>
+        <%= form.label :priority, "Prioridade" %>
         <%= form.select :priority, priority_options, {} %>
       </div>
 
       <div class="form-group">
-        <%= form.label :due_date %>
+        <%= form.label :due_date, "Data de Vencimento" %>
         <%= form.date_field :due_date %>
       </div>
     </div>
 
     <div class="form-group">
-      <%= form.label :completed %>
+      <%= form.label :completed, "Concluída" %>
       <%= form.check_box :completed %>
-      <span style="margin-left: 10px;">Mark as completed</span>
+      <span style="margin-left: 10px;">Marcar como concluída</span>
     </div>
 
     <div class="form-actions">
-      <%= form.submit "Update Task", class: "btn btn-primary" %>
-      <%= link_to "Cancel", @task_list, class: "btn btn-secondary" %>
+      <%= form.submit "Atualizar Tarefa", class: "btn btn-primary" %>
+      <%= link_to "Cancelar", task_lists_path, class: "btn btn-secondary" %>
     </div>
   <% end %>
 </div>

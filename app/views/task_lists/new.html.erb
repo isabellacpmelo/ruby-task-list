@@ -1,9 +1,9 @@
-<h2>Create New List</h2>
+<h2>Criar Nova Lista</h2>
 
 <%= form_with(model: @task_list, local: true) do |form| %>
   <% if @task_list.errors.any? %>
     <div id="error_explanation">
-      <h2><%= pluralize(@task_list.errors.count, "error") %> prohibited this task list from being saved:</h2>
+      <h2><%= pluralize(@task_list.errors.count, "erro") %> impediram que esta lista fosse salva:</h2>
       <ul>
         <% @task_list.errors.full_messages.each do |message| %>
           <li><%= message %></li>
@@ -13,22 +13,22 @@
   <% end %>
 
   <div class="form-group">
-    <%= form.label :title %>
-    <%= form.text_field :title, placeholder: "e.g., Shopping List" %>
+    <%= form.label :title, "Título" %>
+    <%= form.text_field :title, placeholder: "Ex: Lista de Compras" %>
   </div>
 
   <div class="form-group">
-    <%= form.label :description %>
-    <%= form.text_area :description, placeholder: "Add a description (optional)" %>
+    <%= form.label :description, "Descrição" %>
+    <%= form.text_area :description, placeholder: "Adicione uma descrição (opcional)" %>
   </div>
 
   <div class="form-group">
-    <%= form.label :user_id %>
+    <%= form.label :user_id, "Usuário" %>
     <%= form.collection_select :user_id, User.all, :id, :name %>
   </div>
 
   <div class="form-actions">
-    <%= form.submit "Create List", class: "btn btn-primary" %>
-    <%= link_to "Cancel", task_lists_path, class: "btn btn-secondary" %>
+    <%= form.submit "Criar Lista", class: "btn btn-primary" %>
+    <%= link_to "Cancelar", task_lists_path, class: "btn btn-secondary" %>
   </div>
 <% end %>

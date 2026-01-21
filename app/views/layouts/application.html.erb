@@ -270,6 +270,120 @@
         margin-bottom: 10px;
       }
 
+      .empty-state-inline {
+        text-align: center;
+        padding: 20px;
+        color: #666;
+        background: #f8f9fa;
+        border-radius: 4px;
+      }
+
+      /* Accordion Styles */
+      .task-list-accordion {
+        background: white;
+        border-radius: 8px;
+        margin-bottom: 15px;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+        overflow: hidden;
+      }
+
+      .task-list-header {
+        padding: 15px 20px;
+        cursor: pointer;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        background: white;
+        border-bottom: 1px solid #eee;
+        transition: background-color 0.2s ease;
+      }
+
+      .task-list-header:hover {
+        background: #f8f9fa;
+      }
+
+      .task-list-header-left {
+        display: flex;
+        align-items: center;
+        gap: 15px;
+        flex: 1;
+      }
+
+      .task-list-header-right {
+        display: flex;
+        align-items: center;
+        gap: 15px;
+      }
+
+      .expand-icon {
+        font-size: 12px;
+        color: #667eea;
+        transition: transform 0.2s ease;
+        width: 20px;
+        text-align: center;
+      }
+
+      .expand-icon.collapsed {
+        transform: rotate(0deg);
+      }
+
+      .task-list-info h3 {
+        margin: 0;
+        color: #333;
+        font-size: 18px;
+      }
+
+      .task-list-description {
+        margin: 4px 0 0 0;
+        color: #666;
+        font-size: 13px;
+      }
+
+      .task-list-stats {
+        display: flex;
+        gap: 10px;
+      }
+
+      .stat-badge {
+        background: #f0f0f0;
+        padding: 4px 10px;
+        border-radius: 12px;
+        font-size: 12px;
+        color: #666;
+      }
+
+      .progress-badge {
+        background: #667eea;
+        color: white;
+        font-weight: 500;
+      }
+
+      .task-list-content {
+        padding: 15px 20px;
+        background: #fafafa;
+        max-height: 2000px;
+        overflow: hidden;
+        transition: max-height 0.3s ease, padding 0.3s ease, opacity 0.3s ease;
+        opacity: 1;
+      }
+
+      .task-list-content.collapsed {
+        max-height: 0;
+        padding-top: 0;
+        padding-bottom: 0;
+        opacity: 0;
+      }
+
+      .due-date {
+        color: #666;
+        font-size: 11px;
+      }
+
+      .due-date.overdue {
+        color: #dc3545;
+        font-weight: 500;
+      }
+
       .stats {
         display: grid;
         grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
@@ -305,7 +419,7 @@
 
   <body>
     <div class="navbar">
-      <h1>Ruby Task List</h1>
+      <h1>Lista de Tarefas</h1>
     </div>
 
     <div class="container">

@@ -4,7 +4,7 @@ class TaskListsController < ApplicationController
 
   # GET /task_lists or /task_lists.json
   def index
-    @task_lists = @user.task_lists
+    @task_lists = @user.task_lists.includes(:tasks)
   end
 
   # GET /task_lists/1 or /task_lists/1.json
@@ -26,7 +26,7 @@ class TaskListsController < ApplicationController
 
     respond_to do |format|
       if @task_list.save
-        format.html { redirect_to @task_list, notice: "Task list was successfully created." }
+        format.html { redirect_to task_lists_path, notice: "Lista criada com sucesso." }
         format.json { render :show, status: :created, location: @task_list }
       else
         format.html { render :new, status: :unprocessable_entity }
@@ -39,7 +39,7 @@ class TaskListsController < ApplicationController
   def update
     respond_to do |format|
       if @task_list.update(task_list_params)
-        format.html { redirect_to @task_list, notice: "Task list was successfully updated.", status: :see_other }
+        format.html { redirect_to task_lists_path, notice: "Lista atualizada com sucesso.", status: :see_other }
         format.json { render :show, status: :ok, location: @task_list }
       else
         format.html { render :edit, status: :unprocessable_entity }
@@ -53,7 +53,7 @@ class TaskListsController < ApplicationController
     @task_list.destroy!
 
     respond_to do |format|
-      format.html { redirect_to task_lists_path, notice: "Task list was successfully destroyed.", status: :see_other }
+      format.html { redirect_to task_lists_path, notice: "Lista excluída com sucesso.", status: :see_other }
       format.json { head :no_content }
     end
   end

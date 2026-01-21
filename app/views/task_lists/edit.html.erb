@@ -1,9 +1,9 @@
-<h2>Edit List</h2>
+<h2>Editar Lista</h2>
 
 <%= form_with(model: @task_list, local: true) do |form| %>
   <% if @task_list.errors.any? %>
     <div id="error_explanation">
-      <h2><%= pluralize(@task_list.errors.count, "error") %> prohibited this task list from being saved:</h2>
+      <h2><%= pluralize(@task_list.errors.count, "erro") %> impediram que esta lista fosse salva:</h2>
       <ul>
         <% @task_list.errors.full_messages.each do |message| %>
           <li><%= message %></li>
@@ -13,22 +13,22 @@
   <% end %>
 
   <div class="form-group">
-    <%= form.label :title %>
+    <%= form.label :title, "Título" %>
     <%= form.text_field :title %>
   </div>
 
   <div class="form-group">
-    <%= form.label :description %>
+    <%= form.label :description, "Descrição" %>
     <%= form.text_area :description %>
   </div>
 
   <div class="form-group">
-    <%= form.label :user_id %>
+    <%= form.label :user_id, "Usuário" %>
     <%= form.collection_select :user_id, User.all, :id, :name %>
   </div>
 
   <div class="form-actions">
-    <%= form.submit "Update List", class: "btn btn-primary" %>
-    <%= link_to "Cancel", @task_list, class: "btn btn-secondary" %>
+    <%= form.submit "Atualizar Lista", class: "btn btn-primary" %>
+    <%= link_to "Cancelar", task_lists_path, class: "btn btn-secondary" %>
   </div>
 <% end %>
