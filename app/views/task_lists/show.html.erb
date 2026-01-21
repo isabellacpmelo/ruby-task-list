@@ -33,7 +33,7 @@
     <%= link_to edit_task_list_path(@task_list), class: "inline-flex items-center gap-2 px-4 py-2 bg-gray-500 text-white rounded-md hover:bg-gray-600 transition-colors" do %>
       <i class="bi bi-pencil"></i> Editar
     <% end %>
-    <%= button_to task_list_path(@task_list), method: :delete, data: { confirm: "Excluir esta lista?" }, class: "inline-flex items-center gap-2 px-4 py-2 bg-red-500 text-white rounded-md hover:bg-red-600 transition-colors cursor-pointer" do %>
+    <%= button_to task_list_path(@task_list), method: :delete, data: { confirm: "Excluir esta lista?" }, class: "inline-flex items-center gap-2 px-4 py-2 bg-red-500 text-white rounded-md hover:bg-red-700 transition-colors cursor-pointer" do %>
       <i class="bi bi-trash"></i> Excluir
     <% end %>
   </div>
@@ -73,7 +73,7 @@
             <%= link_to edit_task_list_task_path(@task_list, task), class: "p-2 bg-gray-500 text-white rounded hover:bg-gray-600 transition-colors" do %>
               <i class="bi bi-pencil"></i>
             <% end %>
-            <%= button_to task_list_task_path(@task_list, task), method: :delete, data: { confirm: "Excluir?" }, class: "p-2 bg-red-500 text-white rounded hover:bg-red-600 transition-colors cursor-pointer" do %>
+            <%= button_to task_list_task_path(@task_list, task), method: :delete, data: { confirm: "Excluir?" }, class: "p-2 bg-red-500 text-white rounded hover:bg-red-700 transition-colors cursor-pointer" do %>
               <i class="bi bi-trash"></i>
             <% end %>
           </div>

@@ -1,13 +1,13 @@
-<%= link_to task_lists_path, class: "inline-flex items-center gap-1 text-white hover:text-gray-200 mb-5" do %>
+<%= link_to task_lists_path, class: "inline-flex items-center gap-1 text-gray-400 hover:text-white mb-5" do %>
   <i class="bi bi-arrow-left"></i> Voltar
 <% end %>
 
-<div class="bg-white rounded-lg shadow-md p-6">
+<div class="bg-gray-800 border border-gray-700 rounded-lg shadow-lg p-6">
   <div class="flex justify-between items-center mb-6">
-    <h2 class="text-xl font-bold text-gray-800">
+    <h2 class="text-xl font-bold text-white">
       <i class="bi bi-people"></i> Gerenciamento de Usuários
     </h2>
-    <span class="px-4 py-2 bg-indigo-500 text-white rounded-full text-sm font-medium">
+    <span class="px-4 py-2 bg-red-700 text-white rounded-full text-sm font-medium">
       <%= @users.count %> usuário(s)
     </span>
   </div>
@@ -16,26 +16,26 @@
     <div class="overflow-x-auto">
       <table class="w-full">
         <thead>
-          <tr class="bg-gray-50">
-            <th class="px-4 py-3 text-left text-sm font-semibold text-gray-700">Nome</th>
-            <th class="px-4 py-3 text-left text-sm font-semibold text-gray-700">Email</th>
-            <th class="px-4 py-3 text-center text-sm font-semibold text-gray-700">Listas</th>
-            <th class="px-4 py-3 text-center text-sm font-semibold text-gray-700">Tarefas</th>
-            <th class="px-4 py-3 text-left text-sm font-semibold text-gray-700">Criado em</th>
+          <tr class="bg-gray-700">
+            <th class="px-4 py-3 text-left text-sm font-semibold text-gray-300">Nome</th>
+            <th class="px-4 py-3 text-left text-sm font-semibold text-gray-300">Email</th>
+            <th class="px-4 py-3 text-center text-sm font-semibold text-gray-300">Listas</th>
+            <th class="px-4 py-3 text-center text-sm font-semibold text-gray-300">Tarefas</th>
+            <th class="px-4 py-3 text-left text-sm font-semibold text-gray-300">Criado em</th>
           </tr>
         </thead>
-        <tbody class="divide-y divide-gray-100">
+        <tbody class="divide-y divide-gray-700">
           <% @users.each do |user| %>
-            <tr class="hover:bg-gray-50">
+            <tr class="hover:bg-gray-700/50">
               <td class="px-4 py-3">
-                <span class="font-medium text-gray-800"><%= user.name %></span>
+                <span class="font-medium text-white"><%= user.name %></span>
                 <% if user.name.downcase == "isamelo" %>
-                  <span class="ml-2 px-2 py-0.5 bg-gradient-to-r from-indigo-500 to-purple-600 text-white text-xs rounded-full">Admin</span>
+                  <span class="ml-2 px-2 py-0.5 bg-gradient-to-r from-red-500 to-red-700 text-white text-xs rounded-full">Admin</span>
                 <% end %>
               </td>
-              <td class="px-4 py-3 text-gray-600"><%= user.email %></td>
-              <td class="px-4 py-3 text-center text-gray-600"><%= user.task_lists.count %></td>
-              <td class="px-4 py-3 text-center text-gray-600"><%= user.tasks.count %></td>
+              <td class="px-4 py-3 text-gray-400"><%= user.email %></td>
+              <td class="px-4 py-3 text-center text-gray-400"><%= user.task_lists.count %></td>
+              <td class="px-4 py-3 text-center text-gray-400"><%= user.tasks.count %></td>
               <td class="px-4 py-3 text-gray-500 text-sm"><%= user.created_at.strftime("%d/%m/%Y %H:%M") %></td>
             </tr>
           <% end %>
@@ -43,7 +43,7 @@
       </table>
     </div>
   <% else %>
-    <div class="text-center py-10 text-gray-500">
+    <div class="text-center py-10 text-gray-400">
       Nenhum usuário cadastrado.
     </div>
   <% end %>
